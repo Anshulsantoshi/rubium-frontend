@@ -2,21 +2,39 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("rubium-theme") || "light";
+      } catch {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
     <link rel="icon" type="image/png" href="/images/rubium-logoshine.png" />
     <link rel="apple-touch-icon" href="/images/rubium-logoshine.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rubium AI | Engineering What's Next.</title>
-    <meta name="description" content="We build AI-powered software, intelligent chatbots, custom websites, enterprise platforms, and business automation solutions that help businesses grow, work smarter, and stay ahead.">
+    <title>Rubium AI · Engineering What’s Next</title>
+    <meta
+      name="description"
+      content="Rubium AI builds AI agents, custom software, and digital products that connect your teams and automate everyday work."
+    />
+    <link rel="canonical" href="https://rubiumai.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rubium AI · Engineering What’s Next" />
+    <meta
+      property="og:description"
+      content="Rubium AI builds AI agents, custom software, and digital products that connect your teams and automate everyday work."
+    />
+    <meta property="og:url" content="https://rubiumai.com/" />
     <meta name="google-site-verification" content="O5fmY3AUez0i7ctq4kv4DoNaRbZxg9T0wirzPh0BZn4" />
     <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-T96SDPC6CV"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-T96SDPC6CV');
-</script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T96SDPC6CV"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-T96SDPC6CV');
+    </script>
   </head>
   <body>
     <div id="root"></div>

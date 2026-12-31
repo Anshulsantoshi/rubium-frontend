@@ -1,10 +1,4 @@
-:root {
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #f9f5fa;
-  background: transparent;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-
+.chatbot-root {
   --pink: #ff2f86;
   --pink-soft: #ff5da4;
   --pink-deep: #d71968;
@@ -12,31 +6,16 @@
   --panel: rgba(15, 7, 21, 0.96);
   --line: rgba(255, 255, 255, 0.09);
   --muted: #aaa1b1;
+  color: #f9f5fa;
+  font-family: "RubiumInter", Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html,
-body,
-#root {
-  margin: 0;
-  min-height: 0;
-}
-
-body {
-  min-height: 0;
-  background: transparent;
-  overflow: visible;
-}
-
-button,
-input {
+.chatbot-root button,
+.chatbot-root input {
   font: inherit;
 }
 
-button {
+.chatbot-root button {
   cursor: pointer;
 }
 

@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://rubiumai.com/</loc>
-  </url>
+  <url><loc>https://rubiumai.com/</loc></url>
+  <url><loc>https://rubiumai.com/services</loc></url>
+  <url><loc>https://rubiumai.com/services/ai-engineering</loc></url>
+  <url><loc>https://rubiumai.com/services/ai-agents</loc></url>
+  <url><loc>https://rubiumai.com/services/automation</loc></url>
+  <url><loc>https://rubiumai.com/services/web-development</loc></url>
+  <url><loc>https://rubiumai.com/services/mobile-apps</loc></url>
+  <url><loc>https://rubiumai.com/services/saas-development</loc></url>
+  <url><loc>https://rubiumai.com/services/ui-ux-design</loc></url>
+  <url><loc>https://rubiumai.com/services/enterprise-software</loc></url>
+  <url><loc>https://rubiumai.com/services/cloud-solutions</loc></url>
+  <url><loc>https://rubiumai.com/services/devops</loc></url>
+  <url><loc>https://rubiumai.com/services/data-engineering</loc></url>
+  <url><loc>https://rubiumai.com/industries</loc></url>
+  <url><loc>https://rubiumai.com/work</loc></url>
+  <url><loc>https://rubiumai.com/labs</loc></url>
+  <url><loc>https://rubiumai.com/company</loc></url>
+  <url><loc>https://rubiumai.com/contact</loc></url>
+  <url><loc>https://rubiumai.com/credits</loc></url>
 </urlset>
