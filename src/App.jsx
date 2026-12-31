@@ -1,16 +1,9 @@
 import AppRoutes from "./routes/AppRoutes";
-import WhatsAppButton from "./components/WhatsAppButton";
+import "./styles/v3.css";
 import "./styles/whatsapp.css";
-import Chatbot from "./components/Chatbot";
 
 function App() {
-  return (
-    <>
-      <AppRoutes />
-      <WhatsAppButton />
-      <Chatbot />
-    </>
-  );
+  return <AppRoutes />;
 }
 
 export default App;
