@@ -49,21 +49,21 @@ export function SiteLayout({ children }) {
           const parent = target.parentElement;
           const count = groups.get(parent) || 0;
           groups.set(parent, count + 1);
-          const delay = Math.min(count, 4) * 78;
+          const delay = Math.min(count, 3) * 45;
           const isTitle = target.tagName === "H2";
           if (typeof target.animate === "function") {
             target.animate(
               [
                 {
-                  opacity: 0.04,
+                  opacity: 0.65,
                   transform: isTitle
-                    ? "translateY(24px)"
-                    : "translateY(30px) scale(0.984)",
+                    ? "translateY(14px)"
+                    : "translateY(16px)",
                 },
                 { opacity: 1, transform: "none" },
               ],
               {
-                duration: isTitle ? 670 : 720,
+                duration: isTitle ? 420 : 450,
                 delay,
                 fill: "backwards",
                 easing: "cubic-bezier(0.21, 0.82, 0.23, 1)",
