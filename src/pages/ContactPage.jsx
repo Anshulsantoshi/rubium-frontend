@@ -13,7 +13,7 @@ export default function ContactPage() {
 
   return (
     <SiteLayout>
-      <ContactSection showTimeline />
+      <ContactSection showTimeline headingAs="h1" />
       <FaqSection />
     </SiteLayout>
   );

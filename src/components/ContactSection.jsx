@@ -48,7 +48,7 @@ function resolveInitialIndustry(searchParams) {
   return match ? match.title : "";
 }
 
-export function ContactSection({ showTimeline = true }) {
+export function ContactSection({ showTimeline = true, headingAs = "h2" }) {
   const [searchParams] = useSearchParams();
   const initialService = useMemo(
     () => resolveInitialService(searchParams),
@@ -218,13 +218,15 @@ export function ContactSection({ showTimeline = true }) {
     }
   };
 
+  const HeadingTag = headingAs;
+
   return (
     <section id="contact" className="v8-section split" style={{ alignItems: "start" }}>
       <div>
         <small className="tag">Contact us</small>
-        <h2>
+        <HeadingTag>
           Plan a <em>discovery call.</em>
-        </h2>
+        </HeadingTag>
         <p>
           Share your workflow, timeline, and goals. Our engineers in Gurugram
           respond within 4 business hours.
