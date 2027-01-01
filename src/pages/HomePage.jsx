@@ -5,6 +5,7 @@ import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { ContactSection } from "../components/ContactSection";
 import { PortfolioSection } from "../components/PortfolioSection";
+import { RubiIntro } from "../components/RubiIntro";
 import {
   FaqSection,
   IndustryExplorer,
@@ -14,7 +15,7 @@ import {
 } from "../components/Sections";
 import { SiteLayout } from "../components/SiteLayout";
 
-function HeroStageVideo() {
+function HeroStageVideo({ introWaiting, restartSignal }) {
   const videoRef = useRef(null);
   const reduced = useReducedMotion();
   const [onscreen, setOnscreen] = useState(true);
@@ -42,12 +43,25 @@ function HeroStageVideo() {
   const sync = useCallback(() => {
     const v = videoRef.current;
     if (!v || failed) return;
-    if (onscreen && !manualPaused && !document.hidden) {
+    if (!introWaiting && onscreen && !manualPaused && !document.hidden) {
       v.play().catch(() => setManualPaused(true));
     } else {
       v.pause();
     }
-  }, [onscreen, manualPaused, failed]);
+  }, [introWaiting, onscreen, manualPaused, failed]);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v || !restartSignal || failed) return;
+    if (v.readyState >= 1) {
+      try {
+        v.currentTime = 0;
+      } catch {
+        // Ignore seek errors before metadata is ready
+      }
+    }
+    sync();
+  }, [restartSignal, failed, sync]);
 
   useEffect(() => {
     sync();
@@ -96,13 +110,39 @@ export default function HomePage() {
     path: "/",
   });
 
+  const [showIntro, setShowIntro] = useState(
+    () =>
+      typeof document !== "undefined" &&
+      document.documentElement.classList.contains("rubiBoot")
+  );
+  const [introWaiting, setIntroWaiting] = useState(() => showIntro);
+  const [heroRestartSignal, setHeroRestartSignal] = useState(0);
+
+  const handleIntroEnterStart = useCallback(() => {
+    setIntroWaiting(false);
+    setHeroRestartSignal((n) => n + 1);
+  }, []);
+
+  const handleIntroComplete = useCallback(() => {
+    setShowIntro(false);
+  }, []);
+
   const homeServices = HOME_SERVICE_IDS.map((id) => SERVICES[id]);
 
   return (
     <SiteLayout>
+      {showIntro && (
+        <RubiIntro
+          onEnterStart={handleIntroEnterStart}
+          onComplete={handleIntroComplete}
+        />
+      )}
       {/* Video placement #1: Hero opening */}
       <div className="sky premiere" id="home">
-        <HeroStageVideo />
+        <HeroStageVideo
+          introWaiting={introWaiting}
+          restartSignal={heroRestartSignal}
+        />
         <section className="v8-section hero">
           <div>
             <small className="tag">AI engineering &amp; digital innovation</small>

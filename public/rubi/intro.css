@@ -1,0 +1,45 @@
+html.rubiBoot{overflow:hidden;background:#fff9f9}
+.rubiBoot body>:is(header,main,.end,.helper){visibility:hidden}
+.rubiBoot .premiere h1{animation-play-state:paused}
+#rubiIntro{position:fixed;inset:0;z-index:10000;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse 60% 60% at 50% 44%,#fff 22%,#fff6f7 65%,transparent),linear-gradient(138deg,#ffe0e9,#fffdfb 42%,#ffebee);color:#39051d;isolation:isolate;--ruby:#ce0349;--size:min(46svh,73vw,530px);--glow:#ff4b7c40}
+[data-theme=dark] #rubiIntro{background:radial-gradient(ellipse at 50% 44%,#54132c,#1f0915 45%,#0e090e 80%);color:#fff7fa;--ruby:#ff5f96;--glow:#ff225e66}
+#rubiIntro:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,var(--glow) 1px,transparent 1.3px) center/26px 26px;mask-image:radial-gradient(ellipse,transparent 28%,#0007 72%,transparent);z-index:-1}
+#rubiIntro .splashCore{display:grid;place-items:center;position:relative;transform:translateY(-2svh)}
+#rubiIntro .character{position:relative;width:var(--size);height:var(--size);isolation:isolate}
+#rubiIntro .rubiBody{position:absolute;inset:0;z-index:2;transform:translateX(4%);animation:rubiLand .86s cubic-bezier(.16,.76,.3,1) both}
+#rubiIntro .rubiBody img,#rubiIntro canvas{position:absolute;inset:0;width:100%;height:100%}
+#rubiIntro .ready img{visibility:hidden}
+#rubiIntro .pad{position:absolute;bottom:4%;left:16%;width:68%;height:12%;border-radius:50%;background:radial-gradient(ellipse,#4f06265c 0%,#ee3b7540 40%,#fff8 64%,var(--glow) 68%,transparent 72%);box-shadow:0 0 42px var(--glow);animation:rubiPulse 1.8s ease-in-out infinite alternate}
+#rubiIntro .halo{position:absolute;top:5%;left:4%;width:92%;height:92%;border:1px solid var(--glow);border-radius:50%;animation:rubiOrbit 7s linear infinite}
+#rubiIntro .halo:before,#rubiIntro .halo:after{content:'';position:absolute;width:4%;aspect-ratio:1;left:48%;top:-2%;background:linear-gradient(135deg,#ffaccc,#e8094e 48%,#700023);transform:rotate(45deg);box-shadow:0 0 18px var(--glow)}
+#rubiIntro .halo:after{left:98%;top:48%;width:2.5%}
+#rubiIntro .outerRing{inset:-6%;width:112%;height:112%;animation:rubiOrbit 12s linear infinite reverse;opacity:.6}
+#rubiIntro .outerRing:before{left:13%;top:12%}
+#rubiIntro .spark{position:absolute;font-style:normal;color:var(--ruby);font-size:calc(var(--size)*.075);animation:rubiTwinkle 1.25s ease-in-out infinite alternate}
+#rubiIntro .spark:nth-child(1){top:16%;left:3%}
+#rubiIntro .spark:nth-child(2){right:0;top:55%;animation-delay:-.7s}
+#rubiIntro .spark:nth-child(3){left:9%;top:72%;font-size:calc(var(--size)*.045);animation-delay:-1s}
+#rubiIntro .brand{font:bold min(9.5svh,12.8vw,116px)/1.15 I,Arial,sans-serif;letter-spacing:-.065em;white-space:nowrap;position:relative;margin-top:2.7svh}
+#rubiIntro .brand span{display:inline-block;animation:rubiType .68s cubic-bezier(.16,.82,.21,1) backwards;animation-delay:calc(.18s + var(--i)*.066s)}
+#rubiIntro .brand span:nth-last-child(-n+2){color:var(--ruby)}
+#rubiIntro .brand span:nth-child(7){margin-left:.21em}
+#rubiIntro .beam{width:min(190px,38vw);height:3px;border-radius:9px;margin-top:3.6svh;background:var(--glow);overflow:hidden}
+#rubiIntro .beam:before{content:'';display:block;height:100%;background:linear-gradient(90deg,#91012d,#ff366c);transform-origin:left;animation:rubiFill 3.35s cubic-bezier(.2,.62,.56,.95) both}
+#rubiIntro .controls{position:absolute;inset:auto 5vw max(4svh,env(safe-area-inset-bottom)) 5vw;display:flex;align-items:center;justify-content:space-between}
+#rubiIntro button{min-height:44px;font:700 15px I,Arial,sans-serif;display:flex;align-items:center;gap:10px}
+#rubiIntro button:focus-visible{outline:2px solid var(--ruby);outline-offset:4px}
+#rubiIntro .voiceIcon{display:flex;align-items:center;justify-content:center;gap:3px;border:1px solid var(--glow);color:var(--ruby);width:42px;height:42px;border-radius:50%}
+#rubiIntro .voiceIcon i{width:2px;height:9px;background:currentColor}
+#rubiIntro .voiceIcon i:nth-child(2){height:19px}
+#rubiIntro .talking i{animation:rubiTwinkle .3s alternate infinite}
+#rubiIntro .talking i:nth-child(2){animation-delay:-.24s}
+#rubiIntro.leaving{animation:rubiExit .55s cubic-bezier(.66,0,.28,1) both;pointer-events:none}
+#rubiIntro.leaving .splashCore{transition:transform .5s,opacity .38s;opacity:0;transform:scale(1.1) translateY(-3vh)}
+@keyframes rubiLand{0%{translate:0 -14%;opacity:0;scale:.64}68%{translate:0 1%;scale:1.02}100%{translate:0 0;scale:1}}
+@keyframes rubiOrbit{from{transform:rotate(-50deg)}to{transform:rotate(310deg)}}
+@keyframes rubiPulse{to{transform:scaleX(1.12);box-shadow:0 0 65px var(--glow)}}
+@keyframes rubiTwinkle{from{opacity:.4;transform:scale(.6)}to{opacity:1;transform:scale(1.14)}}
+@keyframes rubiType{from{opacity:0;transform:translateY(42%) scale(.85);filter:blur(8px)}}
+@keyframes rubiFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes rubiExit{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}
+@media(max-height:480px){#rubiIntro .controls{bottom:1vh}}

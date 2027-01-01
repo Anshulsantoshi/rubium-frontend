@@ -9,7 +9,36 @@
       } catch {
         document.documentElement.dataset.theme = "light";
       }
+      try {
+        var navEntry = performance.getEntriesByType("navigation")[0];
+        var navigation = navEntry && navEntry.type;
+        var isHome =
+          location.pathname === "/" || location.pathname === "/index.html";
+        var inside =
+          document.referrer &&
+          new URL(document.referrer).origin === location.origin;
+        if (
+          isHome &&
+          !location.hash &&
+          navigation !== "back_forward" &&
+          (!inside || navigation === "reload") &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          document.documentElement.classList.add("rubiBoot");
+          window.__rubiBootFallback = setTimeout(function () {
+            document.documentElement.classList.remove("rubiBoot");
+          }, 6200);
+        }
+      } catch {}
     </script>
+    <style>
+      html.rubiBoot { overflow: hidden; background: #fff9f9; }
+      html.rubiBoot[data-theme="dark"] { background: #100d11; }
+      html.rubiBoot .v8-site > :is(header, main, .end, .helper),
+      html.rubiBoot .whatsapp-float,
+      html.rubiBoot .chatbot-root { visibility: hidden; }
+      html.rubiBoot .premiere h1 { animation-play-state: paused; }
+    </style>
     <link rel="icon" type="image/png" href="/images/rubium-logoshine.png" />
     <link rel="apple-touch-icon" href="/images/rubium-logoshine.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
